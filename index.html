@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Point | All Exams</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#18243b;font-family:Arial,sans-serif}
+header{background:#102e59;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+nav{background:#194b83;padding:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:15px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#17457e,#287fd1);color:white;padding:30px 16px;text-align:center}
+.hero h2{font-size:25px}
+input,select{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;margin:8px 0;font-size:15px}
+.container{padding:18px;max-width:1100px;margin:auto}
+h2{color:#174b83}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card h3{color:#174b83;margin:4px 0 10px}
+.card p{font-size:13px;line-height:1.5}
+button{background:#175ca4;color:white;padding:10px 15px;border:0;border-radius:7px;cursor:pointer}
+.tag{background:#e5efff;color:#175ca4;padding:5px 8px;border-radius:5px;font-size:11px}
+section{margin-bottom:28px}
+footer{background:#102e59;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 STUDY POINT</h1>
+<p>ALL EXAMS • ALL PAPERS • ALL STUDY MATERIAL</p>
+<p>Learn Today, Lead Tomorrow</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#exams">Exams</a>
+<a href="#papers">Question Papers</a>
+<a href="#notes">PDF Notes</a>
+<a href="#current">Current Affairs</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>आपकी सफलता का एकमात्र ठिकाना!</h2>
+<p>भारत की सभी परीक्षाओं की जानकारी एक ही जगह</p>
+<input id="search" placeholder="Search Exam, Subject, Paper..." oninput="filter()">
+</div>
+
+<div class="container">
+<section id="exams">
+<h2>🎯 Explore All Exams</h2>
+<div class="grid" id="examGrid">
+<div class="card"><h3>MPSC</h3><p>राज्यसेवा, गट-ब, गट-क</p><span class="tag">Maharashtra</span></div>
+<div class="card"><h3>UPSC</h3><p>IAS, IPS, IFS</p><span class="tag">National</span></div>
+<div class="card"><h3>NEET UG</h3><p>Medical Entrance Examination</p><span class="tag">Medical</span></div>
+<div class="card"><h3>NEET PG</h3><p>Medical PG Entrance</p><span class="tag">Medical</span></div>
+<div class="card"><h3>JEE Main</h3><p>Engineering Entrance</p><span class="tag">Engineering</span></div>
+<div class="card"><h3>JEE Advanced</h3><p>IIT Entrance Examination</p><span class="tag">Engineering</span></div>
+<div class="card"><h3>MHT CET</h3><p>PCM / PCB Entrance</p><span class="tag">Maharashtra</span></div>
+<div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS</p><span class="tag">National</span></div>
+<div class="card"><h3>Banking</h3><p>SBI, IBPS, RBI</p><span class="tag">National</span></div>
+<div class="card"><h3>Railway</h3><p>RRB NTPC, Group D</p><span class="tag">National</span></div>
+<div class="card"><h3>Police Bharti</h3><p>Police Constable, PSI</p><span class="tag">Maharashtra</span></div>
+<div class="card"><h3>Talathi</h3><p>Talathi Recruitment</p><span class="tag">Maharashtra</span></div>
+<div class="card"><h3>10th Board</h3><p>SSC Board Examination</p><span class="tag">School</span></div>
+<div class="card"><h3>12th Board</h3><p>HSC Board Examination</p><span class="tag">School</span></div>
+<div class="card"><h3>CUET</h3><p>University Entrance</p><span class="tag">National</span></div>
+<div class="card"><h3>GATE</h3><p>Engineering PG Entrance</p><span class="tag">National</span></div>
+<div class="card"><h3>UGC NET</h3><p>Assistant Professor / JRF</p><span class="tag">National</span></div>
+<div class="card"><h3>CAT</h3><p>MBA Entrance Examination</p><span class="tag">Management</span></div>
+<div class="card"><h3>CLAT</h3><p>Law Entrance Examination</p><span class="tag">Law</span></div>
+<div class="card"><h3>Nursing</h3><p>Nursing Entrance & Recruitment</p><span class="tag">Medical</span></div>
+</div>
+</section>
+
+<section id="papers">
+<h2>📄 Previous Year Question Papers</h2>
+<div class="card">
+<p>2010 ते 2026 पर्यंत उपलब्ध असलेले प्रश्नपत्रिका आणि उत्तरतालिका.</p>
+<select id="paperExam">
+<option>MPSC</option><option>UPSC</option><option>NEET</option>
+<option>JEE Main</option><option>JEE Advanced</option>
+<option>MHT CET</option><option>SSC</option><option>12th Board</option>
+</select>
+<select id="paperYear">
+<option>2026</option><option>2025</option><option>2024</option>
+<option>2023</option><option>2022</option><option>2021</option>
+<option>2020</option><option>2019</option><option>2018</option>
+<option>2017</option><option>2016</option><option>2015</option>
+<option>2014</option><option>2013</option><option>2012</option>
+<option>2011</option><option>2010</option>
+</select>
+<button onclick="alert('या परीक्षेची PDF उपलब्ध झाल्यावर येथे दिसेल.')">Find Question Paper</button>
+</div>
+</section>
+
+<section id="notes">
+<h2>📚 Study Material & PDF</h2>
+<div class="grid">
+<div class="card"><h3>Free Notes</h3><p>विषयनिहाय अभ्यास साहित्य.</p><span class="tag">FREE</span></div>
+<div class="card"><h3>Premium PDF</h3><p>विशेष नोट्स आणि प्रश्नसंच.</p><span class="tag">PAID</span></div>
+<div class="card"><h3>Answer Keys</h3><p>प्रश्नांची उत्तरे आणि स्पष्टीकरण.</p><span class="tag">FREE / PAID</span></div>
+<div class="card"><h3>Mock Tests</h3><p>ऑनलाइन सराव परीक्षा.</p><span class="tag">FREE / PAID</span></div>
+</div>
+</section>
+
+<section id="current">
+<h2>📰 Current Affairs</h2>
+<div class="card">
+<p>राष्ट्रीय, आंतरराष्ट्रीय, महाराष्ट्र, विज्ञान, क्रीडा आणि अर्थव्यवस्था.</p>
+<p>दैनिक आणि मासिक चालू घडामोडी येथे प्रकाशित होतील.</p>
+</div>
+</section>
+</div>
+
+<footer>
+<h2>📚 STUDY POINT</h2>
+<p>One Platform for Every Student</p>
+<p>© 2026 Study Point</p>
+</footer>
+
+<script>
+function filter(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#examGrid .card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
