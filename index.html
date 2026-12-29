@@ -40,15 +40,26 @@ footer{background:#102e59;color:white;text-align:center;padding:25px}
 </header>
 <section style="background:white;padding:20px;text-align:center;">
   <h2>Student Login / Registration</h2>
-  <input type="text" placeholder="Enter Your Name" style="padding:12px;width:90%;margin:8px;">
-  <input type="email" placeholder="Enter Email Address" style="padding:12px;width:90%;margin:8px;">
-  <input type="password" placeholder="Create Password" style="padding:12px;width:90%;margin:8px;">
-  <button style="padding:12px 25px;background:#102e59;color:white;border:0;border-radius:6px;">
-    Register
-  </button>
-  <button style="padding:12px 25px;background:#16834a;color:white;border:0;border-radius:6px;">
-    Login
-  </button>
+
+  <h3>Email Login</h3>
+  <input id="studentName" type="text" placeholder="Your Name">
+  <input id="studentEmail" type="email" placeholder="Email Address">
+  <input id="studentPassword" type="password" placeholder="Password">
+
+  <button onclick="registerEmail()">Register</button>
+  <button onclick="loginEmail()">Login</button>
+
+  <hr>
+
+  <h3>Mobile OTP Login</h3>
+  <input id="studentPhone" type="tel" placeholder="+91 Mobile Number">
+  <div id="recaptcha-container"></div>
+  <button onclick="sendOTP()">Send OTP</button>
+
+  <input id="studentOTP" type="text" placeholder="Enter OTP">
+  <button onclick="verifyOTP()">Verify OTP</button>
+
+  <p id="loginMessage"></p>
 </section>
 
 <nav>
@@ -156,7 +167,13 @@ if ("serviceWorker" in navigator) {
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 const firebaseConfig = {
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -175,6 +192,60 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 window.firebaseAuth = auth;
+let confirmationResult;
+
+window.registerEmail = async function() {
+  const email = document.getElementById("studentEmail").value;
+  const password = document.getElementById("studentPassword").value;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    document.getElementById("loginMessage").innerText = "Registration Successful!";
+  } catch (error) {
+    document.getElementById("loginMessage").innerText = error.message;
+  }
+};
+
+window.loginEmail = async function() {
+  const email = document.getElementById("studentEmail").value;
+  const password = document.getElementById("studentPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("loginMessage").innerText = "Login Successful!";
+  } catch (error) {
+    document.getElementById("loginMessage").innerText = error.message;
+  }
+};
+
+window.sendOTP = async function() {
+  try {
+    const verifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "normal"
+    });
+
+    confirmationResult = await signInWithPhoneNumber(
+      auth,
+      document.getElementById("studentPhone").value,
+      verifier
+    );
+
+    document.getElementById("loginMessage").innerText = "OTP Sent!";
+  } catch (error) {
+    document.getElementById("loginMessage").innerText = error.message;
+  }
+};
+
+window.verifyOTP = async function() {
+  try {
+    await confirmationResult.confirm(
+      document.getElementById("studentOTP").value
+    );
+    document.getElementById("loginMessage").innerText = "Mobile Login Successful!";
+  } catch (error) {
+    document.getElementById("loginMessage").innerText = "Invalid OTP!";
+  }
+};
 </script>
 </body>
 </html>
