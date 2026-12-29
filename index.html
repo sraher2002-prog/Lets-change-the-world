@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="mr">
-<head>
+<head> <head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#123456">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study Point | All Exams</title>
@@ -128,6 +130,14 @@ let q=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('#examGrid .card').forEach(c=>{
 c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
 });
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch((error) => console.log("Service Worker registration failed:", error));
+  });
 }
 </script>
 </body>
