@@ -1,0 +1,13 @@
+
+{
+  "name": "Let's Change The World",
+  "short_name": "Let's Change",
+  "description": "Learn Today, Lead Tomorrow.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#123456",
+  "orientation": "portrait",
+  "lang": "en"
+}
