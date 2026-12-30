@@ -2,675 +2,592 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123456">
-<meta name="description" content="Let's Change The World - All Exams, Papers and Study Material">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icon.png">
-<title>Let's Change The World</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123456">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <title>Let's Change The World</title>
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6fb;color:#18243b;font-family:Arial,sans-serif}
-header{background:#102e59;color:white;padding:20px;text-align:center}
-header img{border-radius:50%;object-fit:cover}
-header h1{font-size:25px}
-nav{background:#194b83;padding:13px;display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(120deg,#17457e,#287fd1);color:white;padding:25px 16px;text-align:center}
-.container{padding:18px;max-width:1100px;margin:auto}
-h2{color:#174b83}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.card{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 12px #0001;margin-bottom:12px}
-.card h3{color:#174b83;margin:4px 0 10px}
-.card p{font-size:14px;line-height:1.5}
-input,select,textarea{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;margin:8px 0;font-size:15px;font-family:Arial}
-textarea{min-height:85px}
-button{background:#175ca4;color:white;padding:11px 16px;border:0;border-radius:7px;cursor:pointer;margin:5px 3px}
-button:hover{background:#103d70}
-.logout,.delete{background:#c0392b}
-.tag{background:#e5efff;color:#175ca4;padding:5px 8px;border-radius:5px;font-size:11px}
-section{margin-bottom:28px}
-#loginBox{background:white;padding:20px;text-align:center}
-#loginMessage{font-weight:bold;color:#174b83;overflow-wrap:anywhere}
-#userStatus{background:#e5efff;padding:12px;border-radius:8px;margin-top:10px}
-footer{background:#102e59;color:white;text-align:center;padding:25px}
-.hidden{display:none!important}
-.dashboard,.adminPanel{background:#eaf2ff;padding:20px;border-radius:14px;margin:18px auto;max-width:1100px}
-.profile-card{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
-.dashboard .card{text-align:center}
-.dashboard .card button{width:100%}
-.adminPanel{background:#e9f5ed;border:1px solid #b7d9c0}
-.adminPanel h2{color:#176b37}
-.adminForm{background:white;padding:16px;border-radius:12px;margin:12px 0}
-.small{font-size:12px;color:#555}
-</style>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      color: #222;
+    }
+    header {
+      background: #123456;
+      color: white;
+      text-align: center;
+      padding: 25px 12px;
+    }
+    header h1 { margin: 0 0 8px; }
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 18px;
+      margin: 15px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    button {
+      background: #123456;
+      color: white;
+      padding: 12px 17px;
+      border: 0;
+      border-radius: 7px;
+      margin: 5px 3px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button.secondary { background: #555; }
+    button.danger { background: #b42318; }
+    .hidden { display: none !important; }
+    .message {
+      padding: 12px;
+      border-radius: 7px;
+      margin: 10px 0;
+      background: #e8f1ff;
+      overflow-wrap: anywhere;
+    }
+    .item {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 13px;
+      margin: 10px 0;
+      overflow-wrap: anywhere;
+    }
+    .item a { color: #0757a6; }
+    .muted { color: #666; font-size: 14px; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-<img src="./icon.png" alt="Logo" width="100" height="100">
-<h1>📚 Let's Change The World</h1>
-<p>ALL EXAMS • ALL PAPERS • ALL STUDY MATERIAL</p>
-<p>Learn Today, Lead Tomorrow</p>
+  <h1>Let's Change The World</h1>
+  <p>Learn Today, Lead Tomorrow</p>
+  <p>ALL EXAMS • ALL PAPERS • ALL STUDY MATERIAL</p>
 </header>
 
-<!-- STUDENT LOGIN -->
-<section id="loginBox">
-<h2>Student Login / Registration</h2>
+<main>
 
-<div id="authForms">
-<h3>Student Registration</h3>
-<input id="studentName" type="text" placeholder="Enter Your Full Name">
-<input id="studentEmail" type="email" placeholder="Email Address">
-<input id="studentPassword" type="password" placeholder="Password (Minimum 6 Characters)">
-<button onclick="registerEmail()">Register</button>
-<button onclick="loginEmail()">Login</button>
-</div>
+  <div id="message" class="message hidden"></div>
 
-<div id="userStatus" class="hidden">
-<h3 id="welcomeText">Welcome Student!</h3>
-<p id="userEmail"></p>
-<button class="logout" onclick="logoutStudent()">Logout</button>
-</div>
+  <!-- LOGIN / REGISTRATION -->
+  <section id="authSection" class="card">
+    <h2>Student Login / Registration</h2>
 
-<p id="loginMessage">Please Login or Register.</p>
-</section>
+    <input id="studentName" type="text"
+      placeholder="Enter Your Name">
 
-<!-- STUDENT DASHBOARD -->
-<div id="studentDashboard" class="dashboard hidden">
-<h2>🎓 Student Dashboard</h2>
+    <input id="email" type="email"
+      placeholder="Enter Email Address">
 
-<div class="profile-card">
-<h3>👤 My Profile</h3>
-<p><b>Name:</b> <span id="dashboardName"></span></p>
-<p><b>Email:</b> <span id="dashboardEmail"></span></p>
-<p><b>Account:</b> Active</p>
-</div>
+    <input id="password" type="password"
+      placeholder="Enter Password">
 
-<div class="grid">
-<div class="card">
-<h3>🎯 Exams</h3>
-<p>सर्व परीक्षांची माहिती.</p>
-<button onclick="goToSection('exams')">Open Exams</button>
-</div>
-<div class="card">
-<h3>📄 Question Papers</h3>
-<p>मागील वर्षांच्या प्रश्नपत्रिका.</p>
-<button onclick="goToSection('papers')">Open Papers</button>
-</div>
-<div class="card">
-<h3>📚 Study Material</h3>
-<p>Notes आणि अभ्यास साहित्य.</p>
-<button onclick="goToSection('notes')">Open Notes</button>
-</div>
-<div class="card">
-<h3>📰 Current Affairs</h3>
-<p>दैनिक चालू घडामोडी.</p>
-<button onclick="goToSection('current')">Read Now</button>
-</div>
-</div>
-</div>
+    <button onclick="registerEmail()">Register</button>
+    <button onclick="loginEmail()">Login</button>
 
-<!-- ADMIN PANEL -->
-<div id="adminPanel" class="adminPanel hidden">
-<h2>🛡️ Admin Panel</h2>
-<p><b>Admin:</b> sraher2002@gmail.com</p>
-<p>Welcome! वेबसाइटवरील अभ्यास साहित्य येथे Manage करू शकतोस.</p>
+    <p class="muted">
+      आधी Account तयार करा. नंतर Email आणि Password वापरून Login करा.
+    </p>
+  </section>
 
-<div class="adminForm">
-<h3>📄 Add Question Paper</h3>
-<input id="newPaperExam" placeholder="Exam Name (उदा. MPSC)">
-<input id="newPaperYear" placeholder="Year (उदा. 2025)">
-<input id="newPaperTitle" placeholder="Paper Title">
-<input id="newPaperUrl" type="url" placeholder="Question Paper Link (https://...)">
-<button onclick="addPaper()">Add Question Paper</button>
-</div>
+  <!-- STUDENT DASHBOARD -->
+  <section id="dashboard" class="hidden">
 
-<div class="adminForm">
-<h3>📚 Add Study Material</h3>
-<input id="newNoteTitle" placeholder="Material Title">
-<input id="newNoteExam" placeholder="Exam Name">
-<textarea id="newNoteDescription" placeholder="Description"></textarea>
-<input id="newNoteUrl" type="url" placeholder="Study Material Link (https://...)">
-<button onclick="addMaterial()">Add Study Material</button>
-</div>
+    <div class="card">
+      <h2>Student Dashboard</h2>
+      <p id="welcomeText"></p>
+      <p id="userEmail"></p>
+      <button onclick="logout()" class="danger">Logout</button>
+    </div>
 
-<div class="adminForm">
-<h3>📰 Add Current Affairs</h3>
-<input id="newNewsTitle" placeholder="News Title">
-<textarea id="newNewsDescription" placeholder="News Description"></textarea>
-<input id="newNewsUrl" type="url" placeholder="Source Link (optional)">
-<button onclick="addNews()">Publish Current Affairs</button>
-</div>
+    <div class="card">
+      <h2>Available Study Material</h2>
+      <div id="studyList">Loading...</div>
+    </div>
 
-<p id="adminMessage"></p>
-<hr>
-<h3>📄 Manage Question Papers</h3>
-<div id="adminPaperList">Loading...</div>
-<hr>
-<h3>📚 Manage Study Material</h3>
-<div id="adminMaterialList">Loading...</div>
-<hr>
-<h3>📰 Manage Current Affairs</h3>
-<div id="adminNewsList">Loading...</div>
-</div>
+    <div class="card">
+      <h2>Question Papers</h2>
+      <div id="paperList">Loading...</div>
+    </div>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#exams">Exams</a>
-<a href="#papers">Question Papers</a>
-<a href="#notes">PDF Notes</a>
-<a href="#current">Current Affairs</a>
-</nav>
+    <div class="card">
+      <h2>Current Affairs</h2>
+      <div id="affairsList">Loading...</div>
+    </div>
 
-<div class="hero" id="home">
-<h2 style="color:white">आपकी सफलता का एकमात्र ठिकाना!</h2>
-<p>भारत की सभी परीक्षाओं की जानकारी एक ही जगह</p>
-<input id="search" placeholder="Search Exam, Subject, Paper..." oninput="filterExams()">
-</div>
+  </section>
 
-<div class="container">
+  <!-- ADMIN PANEL -->
+  <section id="adminPanel" class="hidden">
 
-<section id="exams">
-<h2>🎯 Explore All Exams</h2>
-<div class="grid" id="examGrid">
-<div class="card"><h3>MPSC</h3><p>राज्यसेवा, गट-ब, गट-क</p><span class="tag">Maharashtra</span></div>
-<div class="card"><h3>UPSC</h3><p>IAS, IPS, IFS</p><span class="tag">National</span></div>
-<div class="card"><h3>NEET UG</h3><p>Medical Entrance Examination</p><span class="tag">Medical</span></div>
-<div class="card"><h3>NEET PG</h3><p>Medical PG Entrance</p><span class="tag">Medical</span></div>
-<div class="card"><h3>JEE Main</h3><p>Engineering Entrance</p><span class="tag">Engineering</span></div>
-<div class="card"><h3>JEE Advanced</h3><p>IIT Entrance Examination</p><span class="tag">Engineering</span></div>
-<div class="card"><h3>MHT CET</h3><p>PCM / PCB Entrance</p><span class="tag">Maharashtra</span></div>
-<div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS</p><span class="tag">National</span></div>
-<div class="card"><h3>Banking</h3><p>SBI, IBPS, RBI</p><span class="tag">National</span></div>
-<div class="card"><h3>Railway</h3><p>RRB NTPC, Group D</p><span class="tag">National</span></div>
-<div class="card"><h3>Police Bharti</h3><p>Police Constable, PSI</p><span class="tag">Maharashtra</span></div>
-<div class="card"><h3>Talathi</h3><p>Talathi Recruitment</p><span class="tag">Maharashtra</span></div>
-<div class="card"><h3>10th Board</h3><p>SSC Board Examination</p><span class="tag">School</span></div>
-<div class="card"><h3>12th Board</h3><p>HSC Board Examination</p><span class="tag">School</span></div>
-<div class="card"><h3>CUET</h3><p>University Entrance</p><span class="tag">National</span></div>
-<div class="card"><h3>GATE</h3><p>Engineering PG Entrance</p><span class="tag">National</span></div>
-<div class="card"><h3>UGC NET</h3><p>Assistant Professor / JRF</p><span class="tag">National</span></div>
-<div class="card"><h3>CAT</h3><p>MBA Entrance Examination</p><span class="tag">Management</span></div>
-<div class="card"><h3>CLAT</h3><p>Law Entrance Examination</p><span class="tag">Law</span></div>
-<div class="card"><h3>Nursing</h3><p>Nursing Entrance & Recruitment</p><span class="tag">Medical</span></div>
-</div>
-</section>
+    <div class="card">
+      <h2>Admin Panel</h2>
+      <p>Admin Verification Successful!</p>
+    </div>
 
-<section id="papers">
-<h2>📄 Previous Year Question Papers</h2>
-<div id="publicPapers"><p>प्रश्नपत्रिका येथे दिसतील.</p></div>
-</section>
+    <div class="card">
+      <h3>Add Study Material</h3>
 
-<section id="notes">
-<h2>📚 Study Material & PDF</h2>
-<div id="publicMaterials"><p>अभ्यास साहित्य येथे दिसेल.</p></div>
-</section>
+      <input id="studyTitle" placeholder="Material Title">
+      <input id="studyUrl" type="url" placeholder="PDF / Material Link">
 
-<section id="current">
-<h2>📰 Current Affairs</h2>
-<div id="publicNews"><p>चालू घडामोडी येथे दिसतील.</p></div>
-</section>
+      <button onclick="addContent('study_material')">
+        Add Study Material
+      </button>
+    </div>
 
-</div>
+    <div class="card">
+      <h3>Add Question Paper</h3>
+
+      <input id="paperTitle" placeholder="Paper Title">
+      <input id="paperUrl" type="url" placeholder="Question Paper Link">
+
+      <button onclick="addContent('question_papers')">
+        Add Question Paper
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Add Current Affairs</h3>
+
+      <input id="affairTitle" placeholder="Current Affairs Title">
+      <textarea id="affairDescription"
+        placeholder="Write Current Affairs Details"></textarea>
+
+      <button onclick="addContent('current_affairs')">
+        Add Current Affairs
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Manage Content</h3>
+      <p class="muted">येथून Admin जोडलेले साहित्य Delete करू शकतो.</p>
+      <div id="adminManageList">Loading...</div>
+    </div>
+
+  </section>
+
+</main>
 
 <footer>
-<h2 style="color:white">📚 Let's Change The World</h2>
-<p>One Platform for Every Student</p>
-<p>© 2026 Let's Change The World</p>
+  <p>© 2026 Let's Change The World</p>
+  <p>Learn Today, Lead Tomorrow</p>
 </footer>
 
-<script>
-function filterExams(){
- const q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll("#examGrid .card").forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
- });
-}
-
-function goToSection(id){
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-</script>
-
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,
- onAuthStateChanged,updateProfile
-} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  updateProfile
+} from
+  "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc,collection,
- addDoc,getDocs,deleteDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  addDoc,
+  getDocs,
+  deleteDoc,
+  serverTimestamp
+} from
+  "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyBiZJr2HHtl7vl1a2IGy4VospcHohGqcNA",
- authDomain:"let-s-change-the-world-ec4ab.firebaseapp.com",
- projectId:"let-s-change-the-world-ec4ab",
- storageBucket:"let-s-change-the-world-ec4ab.firebasestorage.app",
- messagingSenderId:"596608687653",
- appId:"1:596608687653:web:07f7b4260b818b619ea9cc",
- measurementId:"G-0D84Y75HSQ"
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBiZJr2HHtl7vl1a2IGy4VospcHohGqcNA",
+  authDomain: "let-s-change-the-world-ec4ab.firebaseapp.com",
+  projectId: "let-s-change-the-world-ec4ab",
+  storageBucket: "let-s-change-the-world-ec4ab.firebasestorage.app",
+  messagingSenderId: "596608687653",
+  appId: "1:596608687653:web:07f7b4260b818b619ea9cc",
+  measurementId: "G-0D84Y75HSQ"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const message=document.getElementById("loginMessage");
-const adminMessage=document.getElementById("adminMessage");
 
-function showMessage(t){
- message.innerText=t;
+// MESSAGE
+function showMessage(message) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.classList.remove("hidden");
 }
 
-function showAdminMessage(t){
- adminMessage.innerText=t;
+function hideMessage() {
+  document.getElementById("message").classList.add("hidden");
 }
 
-function safeUrl(value){
- try{
-  const u=new URL(value);
-  return ["https:","http:"].includes(u.protocol)?u.href:null;
- }catch(e){
-  return null;
- }
-}
 
-// LOGIN SCREEN, DASHBOARD AND ADMIN PANEL
-function setLoggedIn(user,isAdmin){
- const forms=document.getElementById("authForms");
- const status=document.getElementById("userStatus");
- const dashboard=document.getElementById("studentDashboard");
- const panel=document.getElementById("adminPanel");
+// ADMIN CHECK
+async function checkAdmin(user) {
+  try {
+    const adminRef = doc(db, "admins", user.uid);
+    const adminSnap = await getDoc(adminRef);
 
- if(user){
-  forms.classList.add("hidden");
-  status.classList.remove("hidden");
-  dashboard.classList.remove("hidden");
-
-  const name=user.displayName || "Student";
-  document.getElementById("welcomeText").innerText="Welcome "+name+"!";
-  document.getElementById("userEmail").innerText=user.email || "";
-  document.getElementById("dashboardName").innerText=name;
-  document.getElementById("dashboardEmail").innerText=user.email || "";
-
-  if(isAdmin){
-   panel.classList.remove("hidden");
-  }else{
-   panel.classList.add("hidden");
+    return adminSnap.exists() &&
+      adminSnap.data().role === "admin";
+  } catch (error) {
+    console.error("Admin check error:", error);
+    return false;
   }
- }else{
-  forms.classList.remove("hidden");
-  status.classList.add("hidden");
-  dashboard.classList.add("hidden");
-  panel.classList.add("hidden");
- }
 }
 
-// CHECK ADMIN
-async function checkAdmin(user){
- try{
-  const adminRef=doc(db,"admins",user.uid);
-  const adminSnap=await getDoc(adminRef);
-
-  if(!adminSnap.exists()){
-   return {isAdmin:false,reason:"Admin document not found. UID: "+user.uid};
-  }
-
-  const data=adminSnap.data();
-
-  if(data.role!=="admin"){
-   return {isAdmin:false,reason:"Admin role is incorrect: "+data.role};
-  }
-
-  if(data.email!==user.email){
-   return {isAdmin:false,reason:"Admin email does not match: "+user.email};
-  }
-
-  return {isAdmin:true,reason:"ADMIN VERIFIED SUCCESSFULLY!"};
-
- }catch(error){
-  console.error("Admin check error:",error);
-  return {isAdmin:false,reason:"Firebase error: "+error.code+" - "+error.message};
- }
-}
-
-// AUTH STATE
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  setLoggedIn(null,false);
-  showMessage("Please Login or Register.");
-  return;
- }
-
- showMessage("Login successful. Checking account...");
-
- const result=await checkAdmin(user);
-
- setLoggedIn(user,result.isAdmin);
-
- if(result.isAdmin){
-  showMessage("ADMIN VERIFIED SUCCESSFULLY!");
-  await loadAllAdminLists();
- }else{
-  showMessage("Student Login Successful. "+result.reason);
- }
-});
 
 // REGISTER
-window.registerEmail=async function(){
- const name=document.getElementById("studentName").value.trim();
- const email=document.getElementById("studentEmail").value.trim();
- const password=document.getElementById("studentPassword").value;
+window.registerEmail = async function() {
+  hideMessage();
 
- if(!name||!email||!password){
-  showMessage("Please fill all details.");
-  return;
- }
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
- if(password.length<6){
-  showMessage("Password must be at least 6 characters.");
-  return;
- }
+  if (!name || !email || !password) {
+    showMessage("कृपया सर्व माहिती भरा.");
+    return;
+  }
 
- try{
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await updateProfile(result.user,{displayName:name});
-  showMessage("Registration Successful!");
- }catch(error){
-  showMessage("Registration Error: "+error.message);
- }
+  if (password.length < 6) {
+    showMessage("Password कमीत कमी 6 अक्षरांचा असावा.");
+    return;
+  }
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    showMessage("Registration Successful!");
+  } catch (error) {
+    showMessage("Registration Error: " + error.message);
+  }
 };
+
 
 // LOGIN
-window.loginEmail=async function(){
- const email=document.getElementById("studentEmail").value.trim();
- const password=document.getElementById("studentPassword").value;
+window.loginEmail = async function() {
+  hideMessage();
 
- if(!email||!password){
-  showMessage("Enter Email and Password.");
-  return;
- }
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  showMessage("Login successful. Checking account...");
- }catch(error){
-  showMessage("Login Error: "+error.message);
- }
+  if (!email || !password) {
+    showMessage("Email आणि Password भरा.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage("Login Successful!");
+  } catch (error) {
+    showMessage("Login Error: " + error.message);
+  }
 };
+
 
 // LOGOUT
-window.logoutStudent=async function(){
- try{
-  await signOut(auth);
-  showMessage("You have logged out successfully.");
- }catch(error){
-  showMessage(error.message);
- }
+window.logout = async function() {
+  try {
+    await signOut(auth);
+    showMessage("Logout Successful!");
+  } catch (error) {
+    showMessage(error.message);
+  }
 };
 
-// ADMIN PERMISSION FOR WRITES
-async function requireAdmin(){
- const user=auth.currentUser;
 
- if(!user){
-  throw new Error("Please login first.");
- }
-
- const result=await checkAdmin(user);
-
- if(!result.isAdmin){
-  throw new Error(result.reason);
- }
-
- return user;
+// SAFE LINK
+function safeUrl(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (error) {}
+  return "";
 }
 
-function validRequired(values){
- return values.every(v=>String(v||"").trim().length>0);
-}
-
-// ADD QUESTION PAPER
-window.addPaper=async function(){
- try{
-  await requireAdmin();
-
-  const exam=document.getElementById("newPaperExam").value.trim();
-  const year=document.getElementById("newPaperYear").value.trim();
-  const title=document.getElementById("newPaperTitle").value.trim();
-  const url=document.getElementById("newPaperUrl").value.trim();
-
-  if(!validRequired([exam,year,title,url])){
-   showAdminMessage("सर्व माहिती भरा.");
-   return;
-  }
-
-  const safe=safeUrl(url);
-  if(!safe){
-   showAdminMessage("योग्य http किंवा https Link टाका.");
-   return;
-  }
-
-  await addDoc(collection(db,"question_papers"),{
-   exam,year,title,url:safe,createdAt:serverTimestamp()
-  });
-
-  showAdminMessage("Question Paper जोडली गेली!");
-
-  ["newPaperExam","newPaperYear","newPaperTitle","newPaperUrl"]
-   .forEach(id=>document.getElementById(id).value="");
-
-  await loadAllAdminLists();
-  await loadPublicContent();
-
- }catch(error){
-  showAdminMessage(error.message);
- }
-};
-
-// ADD STUDY MATERIAL
-window.addMaterial=async function(){
- try{
-  await requireAdmin();
-
-  const title=document.getElementById("newNoteTitle").value.trim();
-  const exam=document.getElementById("newNoteExam").value.trim();
-  const description=document.getElementById("newNoteDescription").value.trim();
-  const url=document.getElementById("newNoteUrl").value.trim();
-
-  if(!validRequired([title,exam,description,url])){
-   showAdminMessage("सर्व माहिती भरा.");
-   return;
-  }
-
-  const safe=safeUrl(url);
-  if(!safe){
-   showAdminMessage("योग्य http किंवा https Link टाका.");
-   return;
-  }
-
-  await addDoc(collection(db,"study_material"),{
-   title,exam,description,url:safe,createdAt:serverTimestamp()
-  });
-
-  showAdminMessage("Study Material जोडले!");
-
-  ["newNoteTitle","newNoteExam","newNoteDescription","newNoteUrl"]
-   .forEach(id=>document.getElementById(id).value="");
-
-  await loadAllAdminLists();
-  await loadPublicContent();
-
- }catch(error){
-  showAdminMessage(error.message);
- }
-};
-
-// ADD CURRENT AFFAIRS
-window.addNews=async function(){
- try{
-  await requireAdmin();
-
-  const title=document.getElementById("newNewsTitle").value.trim();
-  const description=document.getElementById("newNewsDescription").value.trim();
-  const rawUrl=document.getElementById("newNewsUrl").value.trim();
-
-  if(!validRequired([title,description])){
-   showAdminMessage("Title आणि Description भरा.");
-   return;
-  }
-
-  let url="";
-  if(rawUrl){
-   url=safeUrl(rawUrl);
-   if(!url){
-    showAdminMessage("योग्य http किंवा https Link टाका.");
-    return;
-   }
-  }
-
-  await addDoc(collection(db,"current_affairs"),{
-   title,description,url,createdAt:serverTimestamp()
-  });
-
-  showAdminMessage("Current Affairs प्रकाशित झाले!");
-
-  ["newNewsTitle","newNewsDescription","newNewsUrl"]
-   .forEach(id=>document.getElementById(id).value="");
-
-  await loadAllAdminLists();
-  await loadPublicContent();
-
- }catch(error){
-  showAdminMessage(error.message);
- }
-};
-
-// DELETE CONTENT
-window.deleteItem=async function(type,id){
- if(!confirm("ही माहिती Delete करायची आहे का?"))return;
-
- try{
-  await requireAdmin();
-
-  const allowed=["question_papers","study_material","current_affairs"];
-  if(!allowed.includes(type)){
-   throw new Error("Invalid collection.");
-  }
-
-  await deleteDoc(doc(db,type,id));
-
-  showAdminMessage("माहिती Delete झाली.");
-
-  await loadAllAdminLists();
-  await loadPublicContent();
-
- }catch(error){
-  showAdminMessage(error.message);
- }
-};
-
-// PUBLIC CONTENT CARD
-function publicCard(title,description,url,label){
- const card=document.createElement("div");
- card.className="card";
-
- const h=document.createElement("h3");
- h.textContent=title||"";
-
- const p=document.createElement("p");
- p.textContent=description||"";
-
- card.append(h,p);
-
- const safe=url?safeUrl(url):null;
-
- if(safe){
-  const a=document.createElement("a");
-  a.href=safe;
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  a.textContent=label||"Open Link";
-  card.append(a);
- }
-
- return card;
-}
 
 // LOAD PUBLIC CONTENT
-async function loadPublicContent(){
- const configs=[
-  ["question_papers","publicPapers"],
-  ["study_material","publicMaterials"],
-  ["current_affairs","publicNews"]
- ];
+async function loadCollection(collectionName, elementId) {
+  const container = document.getElementById(elementId);
+  container.textContent = "Loading...";
 
- for(const [name,target] of configs){
-  const box=document.getElementById(target);
-  box.replaceChildren();
+  try {
+    const snapshot = await getDocs(collection(db, collectionName));
 
-  try{
-   const snap=await getDocs(collection(db,name));
+    container.replaceChildren();
 
-   if(snap.empty){
-    box.textContent="अद्याप माहिती जोडलेली नाही.";
-    continue;
-   }
-
-   snap.forEach(item=>{
-    const d=item.data();
-    let title=d.title||"";
-    let description="";
-
-    if(name==="question_papers"){
-     title=(d.exam||"")+" "+(d.year||"")+" - "+title;
-     description="Question Paper";
-    }else if(name==="study_material"){
-     description=(d.exam||"")+" • "+(d.description||"");
-    }else{
-     description=d.description||"";
+    if (snapshot.empty) {
+      container.textContent = "सध्या कोणतेही साहित्य उपलब्ध नाही.";
+      return;
     }
 
-    box.append(publicCard(
-     title,
-     description,
-     d.url,
-     name==="current_affairs"?"Read Source":"Open Material"
-    ));
-   });
+    snapshot.forEach((documentSnap) => {
+      const data = documentSnap.data();
 
-  }catch(error){
-   box.textContent="माहिती लोड झाली नाही. कृपया नंतर प्रयत्न करा.";
-   console.error("Public content error:",name,error);
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const title = document.createElement("h3");
+      title.textContent = data.title || "Untitled";
+      item.appendChild(title);
+
+      if (data.description) {
+        const description = document.createElement("p");
+        description.textContent = data.description;
+        item.appendChild(description);
+      }
+
+      const url = safeUrl(data.url || "");
+
+      if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open / Download";
+        item.appendChild(link);
+      }
+
+      container.appendChild(item);
+    });
+
+  } catch (error) {
+    container.textContent = "Content Load Error: " + error.message;
   }
- }
 }
 
-// LOAD ADMIN LIST
-async function loadAdminList(collectionName,targetId){
- const box=document.getElementById(targetId);
- box.replaceChildren();
 
- try{
-  const snap=await getDocs(collection(db,collectionName));
+// LOAD ALL CONTENT
+async function loadAllContent() {
+  await Promise.all([
+    loadCollection("study_material", "studyList"),
+    loadCollection("question_papers", "paperList"),
+    loadCollection("current_affairs", "affairsList")
+  ]);
+}
 
-  if(snap.empty){
-   box.textContent="अद्याप कोणतीही माहिती नाही.";
-   return;
+
+// ADD CONTENT
+window.addContent = async function(collectionName) {
+
+  if (!auth.currentUser) {
+    showMessage("कृपया Login करा.");
+    return;
   }
 
-  snap.forEach(item=>{
-   const d=item.data();
+  const isAdmin = await checkAdmin(auth.currentUser);
 
-   const card=document.createElement("div");
-   card.className="card"
+  if (!isAdmin) {
+    showMessage("Admin permission नाही.");
+    return;
+  }
+
+  let title = "";
+  let url = "";
+  let description = "";
+
+  if (collectionName === "study_material") {
+    title = document.getElementById("studyTitle").value.trim();
+    url = document.getElementById("studyUrl").value.trim();
+  }
+
+  if (collectionName === "question_papers") {
+    title = document.getElementById("paperTitle").value.trim();
+    url = document.getElementById("paperUrl").value.trim();
+  }
+
+  if (collectionName === "current_affairs") {
+    title = document.getElementById("affairTitle").value.trim();
+    description = document.getElementById("affairDescription").value.trim();
+  }
+
+  if (!title) {
+    showMessage("Title भरा.");
+    return;
+  }
+
+  if (collectionName !== "current_affairs" && !safeUrl(url)) {
+    showMessage("योग्य HTTP/HTTPS Link टाका.");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, collectionName), {
+      title,
+      url,
+      description,
+      createdAt: serverTimestamp()
+    });
+
+    showMessage("Content Successfully Added!");
+
+    document.getElementById(
+      collectionName === "study_material" ? "studyTitle" :
+      collectionName === "question_papers" ? "paperTitle" :
+      "affairTitle"
+    ).value = "";
+
+    if (collectionName === "study_material") {
+      document.getElementById("studyUrl").value = "";
+    }
+
+    if (collectionName === "question_papers") {
+      document.getElementById("paperUrl").value = "";
+    }
+
+    if (collectionName === "current_affairs") {
+      document.getElementById("affairDescription").value = "";
+    }
+
+    await loadAllContent();
+    await loadAdminContent();
+
+  } catch (error) {
+    showMessage("Add Error: " + error.message);
+  }
+};
+
+
+// ADMIN CONTENT MANAGEMENT
+async function loadAdminContent() {
+  const container = document.getElementById("adminManageList");
+  container.replaceChildren();
+
+  const collections = [
+    "study_material",
+    "question_papers",
+    "current_affairs"
+  ];
+
+  for (const collectionName of collections) {
+    try {
+      const snapshot = await getDocs(collection(db, collectionName));
+
+      snapshot.forEach((documentSnap) => {
+        const data = documentSnap.data();
+
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const heading = document.createElement("strong");
+        heading.textContent = collectionName + " — " + (data.title || "");
+        item.appendChild(heading);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "danger";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = async () => {
+          if (!confirm("हा Content Delete करायचा आहे का?")) return;
+
+          try {
+            await deleteDoc(
+              doc(db, collectionName, documentSnap.id)
+            );
+
+            showMessage("Content Deleted!");
+            await loadAllContent();
+            await loadAdminContent();
+
+          } catch (error) {
+            showMessage("Delete Error: " + error.message);
+          }
+        };
+
+        item.appendChild(deleteButton);
+        container.appendChild(item);
+      });
+
+    } catch (error) {
+      console.error("Admin list error:", error);
+    }
+  }
+
+  if (!container.children.length) {
+    container.textContent = "अद्याप कोणताही Content जोडलेला नाही.";
+  }
+}
+
+
+// LOGIN STATE
+onAuthStateChanged(auth, async (user) => {
+
+  const authSection = document.getElementById("authSection");
+  const dashboard = document.getElementById("dashboard");
+  const adminPanel = document.getElementById("adminPanel");
+
+  if (user) {
+
+    authSection.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById("welcomeText").textContent =
+      "Welcome, " + (user.displayName || "Student");
+
+    document.getElementById("userEmail").textContent =
+      "Email: " + user.email;
+
+    adminPanel.classList.add("hidden");
+
+    await loadAllContent();
+
+    const isAdmin = await checkAdmin(user);
+
+    if (isAdmin) {
+      adminPanel.classList.remove("hidden");
+      await loadAdminContent();
+    }
+
+  } else {
+
+    authSection.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    adminPanel.classList.add("hidden");
+
+  }
+});
+
+</script>
+
+</body>
+</html>
