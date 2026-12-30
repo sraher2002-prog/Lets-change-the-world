@@ -8,103 +8,41 @@
 <meta name="description" content="Let's Change The World - All Exams, Papers and Study Material">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon.png">
-
 <title>Let's Change The World | All Exams</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#f4f6fb;
- color:#18243b;
- font-family:Arial,sans-serif;
-}
-header{
- background:#102e59;
- color:white;
- padding:20px;
- text-align:center;
-}
+body{margin:0;background:#f4f6fb;color:#18243b;font-family:Arial,sans-serif}
+header{background:#102e59;color:white;padding:20px;text-align:center}
 header h1{margin:5px;font-size:27px}
 header img{border-radius:50%;object-fit:cover}
-nav{
- background:#194b83;
- padding:13px;
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:16px;
-}
+nav{background:#194b83;padding:13px;display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
 nav a{color:white;text-decoration:none;font-size:14px}
-.hero{
- background:linear-gradient(120deg,#17457e,#287fd1);
- color:white;
- padding:30px 16px;
- text-align:center;
-}
+.hero{background:linear-gradient(120deg,#17457e,#287fd1);color:white;padding:30px 16px;text-align:center}
 .hero h2{color:white}
 .container{padding:18px;max-width:1100px;margin:auto}
 h2{color:#174b83}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;
-}
-.card{
- background:white;
- padding:17px;
- border-radius:12px;
- box-shadow:0 3px 12px #0001;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 12px #0001}
 .card h3{color:#174b83;margin:4px 0 10px}
 .card p{font-size:13px;line-height:1.5}
-input,select{
- padding:13px;
- border:1px solid #ddd;
- border-radius:8px;
- width:100%;
- margin:8px 0;
- font-size:15px;
-}
-button{
- background:#175ca4;
- color:white;
- padding:11px 16px;
- border:0;
- border-radius:7px;
- cursor:pointer;
- margin:5px 3px;
-}
+input,select{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;margin:8px 0;font-size:15px}
+button{background:#175ca4;color:white;padding:11px 16px;border:0;border-radius:7px;cursor:pointer;margin:5px 3px}
 button:hover{background:#103d70}
 .logout{background:#c0392b}
-.tag{
- background:#e5efff;
- color:#175ca4;
- padding:5px 8px;
- border-radius:5px;
- font-size:11px;
-}
+.tag{background:#e5efff;color:#175ca4;padding:5px 8px;border-radius:5px;font-size:11px}
 section{margin-bottom:28px}
-#loginBox{
- background:white;
- padding:20px;
- text-align:center;
-}
+#loginBox{background:white;padding:20px;text-align:center}
 #loginMessage{font-weight:bold;color:#174b83}
-#userStatus{
- background:#e5efff;
- padding:12px;
- border-radius:8px;
- margin-top:10px;
-}
-footer{
- background:#102e59;
- color:white;
- text-align:center;
- padding:25px;
-}
+#userStatus{background:#e5efff;padding:12px;border-radius:8px;margin-top:10px}
+footer{background:#102e59;color:white;text-align:center;padding:25px}
 .hidden{display:none!important}
 hr{border:0;border-top:1px solid #ddd;margin:20px 0}
+.dashboard{background:#eaf2ff;padding:20px;border-radius:14px;margin:18px auto;max-width:1100px}
+.dashboard h2{margin-top:0}
+.profile-card{background:white;padding:18px;border-radius:12px;margin-bottom:15px}
+.dashboard .card{text-align:center}
+.dashboard .card button{width:100%}
 </style>
 </head>
 
@@ -122,21 +60,12 @@ hr{border:0;border-top:1px solid #ddd;margin:20px 0}
 <h2>Student Login / Registration</h2>
 
 <div id="authForms">
-
 <h3>Student Registration</h3>
-
-<input id="studentName" type="text"
-placeholder="Enter Your Full Name">
-
-<input id="studentEmail" type="email"
-placeholder="Email Address">
-
-<input id="studentPassword" type="password"
-placeholder="Password (Minimum 6 Characters)">
-
+<input id="studentName" type="text" placeholder="Enter Your Full Name">
+<input id="studentEmail" type="email" placeholder="Email Address">
+<input id="studentPassword" type="password" placeholder="Password (Minimum 6 Characters)">
 <button onclick="registerEmail()">Register</button>
 <button onclick="loginEmail()">Login</button>
-
 </div>
 
 <div id="userStatus" class="hidden">
@@ -147,6 +76,49 @@ placeholder="Password (Minimum 6 Characters)">
 
 <p id="loginMessage"></p>
 </section>
+
+<!-- STUDENT DASHBOARD -->
+<div id="studentDashboard" class="dashboard hidden">
+
+<h2>🎓 Student Dashboard</h2>
+
+<div class="profile-card">
+<h3>👤 My Profile</h3>
+<p><b>Student Name:</b> <span id="dashboardName">Student</span></p>
+<p><b>Email:</b> <span id="dashboardEmail"></span></p>
+<p><b>Account:</b> Active</p>
+</div>
+
+<h3>📚 Your Learning Center</h3>
+
+<div class="grid">
+
+<div class="card">
+<h3>🎯 Explore Exams</h3>
+<p>सर्व स्पर्धा परीक्षांची माहिती.</p>
+<button onclick="goToSection('exams')">Open Exams</button>
+</div>
+
+<div class="card">
+<h3>📄 Question Papers</h3>
+<p>मागील वर्षांच्या प्रश्नपत्रिका.</p>
+<button onclick="goToSection('papers')">Open Papers</button>
+</div>
+
+<div class="card">
+<h3>📚 Study Material</h3>
+<p>Notes आणि PDF अभ्यास साहित्य.</p>
+<button onclick="goToSection('notes')">Open Notes</button>
+</div>
+
+<div class="card">
+<h3>📰 Current Affairs</h3>
+<p>दैनिक चालू घडामोडी.</p>
+<button onclick="goToSection('current')">Read Now</button>
+</div>
+
+</div>
+</div>
 
 <nav>
 <a href="#home">Home</a>
@@ -159,16 +131,13 @@ placeholder="Password (Minimum 6 Characters)">
 <div class="hero" id="home">
 <h2>आपकी सफलता का एकमात्र ठिकाना!</h2>
 <p>भारत की सभी परीक्षाओं की जानकारी एक ही जगह</p>
-<input id="search"
-placeholder="Search Exam, Subject, Paper..."
-oninput="filterExams()">
+<input id="search" placeholder="Search Exam, Subject, Paper..." oninput="filterExams()">
 </div>
 
 <div class="container">
 
 <section id="exams">
 <h2>🎯 Explore All Exams</h2>
-
 <div class="grid" id="examGrid">
 
 <div class="card"><h3>MPSC</h3><p>राज्यसेवा, गट-ब, गट-क</p><span class="tag">Maharashtra</span></div>
@@ -197,31 +166,22 @@ oninput="filterExams()">
 
 <section id="papers">
 <h2>📄 Previous Year Question Papers</h2>
-
 <div class="card">
 <p>2010 ते 2026 पर्यंत उपलब्ध प्रश्नपत्रिका आणि उत्तरतालिका.</p>
 
 <select id="paperExam">
-<option>MPSC</option>
-<option>UPSC</option>
-<option>NEET</option>
-<option>JEE Main</option>
-<option>JEE Advanced</option>
-<option>MHT CET</option>
-<option>SSC</option>
-<option>12th Board</option>
+<option>MPSC</option><option>UPSC</option><option>NEET</option>
+<option>JEE Main</option><option>JEE Advanced</option>
+<option>MHT CET</option><option>SSC</option><option>12th Board</option>
 </select>
 
 <select id="paperYear">
-<option>2026</option><option>2025</option>
-<option>2024</option><option>2023</option>
-<option>2022</option><option>2021</option>
-<option>2020</option><option>2019</option>
-<option>2018</option><option>2017</option>
-<option>2016</option><option>2015</option>
-<option>2014</option><option>2013</option>
-<option>2012</option><option>2011</option>
-<option>2010</option>
+<option>2026</option><option>2025</option><option>2024</option>
+<option>2023</option><option>2022</option><option>2021</option>
+<option>2020</option><option>2019</option><option>2018</option>
+<option>2017</option><option>2016</option><option>2015</option>
+<option>2014</option><option>2013</option><option>2012</option>
+<option>2011</option><option>2010</option>
 </select>
 
 <button onclick="findPaper()">Find Question Paper</button>
@@ -231,33 +191,11 @@ oninput="filterExams()">
 
 <section id="notes">
 <h2>📚 Study Material & PDF</h2>
-
 <div class="grid">
-
-<div class="card">
-<h3>Free Notes</h3>
-<p>विषयनिहाय अभ्यास साहित्य.</p>
-<span class="tag">FREE</span>
-</div>
-
-<div class="card">
-<h3>Premium PDF</h3>
-<p>विशेष नोट्स आणि प्रश्नसंच.</p>
-<span class="tag">PAID</span>
-</div>
-
-<div class="card">
-<h3>Answer Keys</h3>
-<p>प्रश्नांची उत्तरे आणि स्पष्टीकरण.</p>
-<span class="tag">FREE / PAID</span>
-</div>
-
-<div class="card">
-<h3>Mock Tests</h3>
-<p>ऑनलाइन सराव परीक्षा.</p>
-<span class="tag">FREE / PAID</span>
-</div>
-
+<div class="card"><h3>Free Notes</h3><p>विषयनिहाय अभ्यास साहित्य.</p><span class="tag">FREE</span></div>
+<div class="card"><h3>Premium PDF</h3><p>विशेष नोट्स आणि प्रश्नसंच.</p><span class="tag">PAID</span></div>
+<div class="card"><h3>Answer Keys</h3><p>प्रश्नांची उत्तरे आणि स्पष्टीकरण.</p><span class="tag">FREE / PAID</span></div>
+<div class="card"><h3>Mock Tests</h3><p>ऑनलाइन सराव परीक्षा.</p><span class="tag">FREE / PAID</span></div>
 </div>
 </section>
 
@@ -280,19 +218,20 @@ oninput="filterExams()">
 <script>
 function filterExams(){
  const q=document.getElementById("search").value.toLowerCase();
-
  document.querySelectorAll("#examGrid .card").forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(q)
-  ?"block":"none";
+  card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
  });
 }
 
 function findPaper(){
  const exam=document.getElementById("paperExam").value;
  const year=document.getElementById("paperYear").value;
-
  document.getElementById("paperMessage").innerText=
  exam+" "+year+" ची प्रश्नपत्रिका उपलब्ध झाल्यावर येथे दिसेल.";
+}
+
+function goToSection(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 </script>
 
@@ -331,7 +270,6 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
-
 const message=document.getElementById("loginMessage");
 
 function showMessage(text){
@@ -342,22 +280,28 @@ function setLoggedIn(user){
 
  const forms=document.getElementById("authForms");
  const status=document.getElementById("userStatus");
+ const dashboard=document.getElementById("studentDashboard");
 
  if(user){
 
   forms.classList.add("hidden");
   status.classList.remove("hidden");
+  dashboard.classList.remove("hidden");
 
-  document.getElementById("welcomeText").innerText=
-   "Welcome "+(user.displayName || "Student")+"!";
+  const name=user.displayName || "Student";
+  const email=user.email || "";
 
-  document.getElementById("userEmail").innerText=
-   user.email || "";
+  document.getElementById("welcomeText").innerText="Welcome "+name+"!";
+  document.getElementById("userEmail").innerText=email;
+
+  document.getElementById("dashboardName").innerText=name;
+  document.getElementById("dashboardEmail").innerText=email;
 
  }else{
 
   forms.classList.remove("hidden");
   status.classList.add("hidden");
+  dashboard.classList.add("hidden");
 
  }
 }
@@ -391,22 +335,15 @@ window.registerEmail=async function(){
 
  try{
 
-  const result=await createUserWithEmailAndPassword(
-   auth,email,password
-  );
+  const result=await createUserWithEmailAndPassword(auth,email,password);
 
-  await updateProfile(result.user,{
-   displayName:name
-  });
+  await updateProfile(result.user,{displayName:name});
 
   showMessage("Registration Successful!");
-
   setLoggedIn(auth.currentUser);
 
  }catch(error){
-
   showMessage(error.message);
-
  }
 };
 
@@ -422,14 +359,10 @@ window.loginEmail=async function(){
  }
 
  try{
-
   await signInWithEmailAndPassword(auth,email,password);
   showMessage("Login Successful!");
-
  }catch(error){
-
   showMessage(error.message);
-
  }
 };
 
@@ -437,18 +370,14 @@ window.loginEmail=async function(){
 window.logoutStudent=async function(){
 
  try{
-
   await signOut(auth);
   showMessage("You have logged out successfully.");
-
  }catch(error){
-
   showMessage(error.message);
-
  }
 };
 
-console.log("Firebase Email Authentication Loaded");
+console.log("Firebase Authentication and Student Dashboard Loaded");
 
 </script>
 
