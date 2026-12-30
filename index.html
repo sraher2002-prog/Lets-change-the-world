@@ -354,7 +354,7 @@ onAuthStateChanged(auth,async user=>{
  if(user){
   showMessage("Login Successful!");
   const isAdmin=await checkAdmin(user);
-
+alert("Login UID: "+user.uid);
 showMessage(
   isAdmin
   ? "Login Successful! ADMIN VERIFIED"
