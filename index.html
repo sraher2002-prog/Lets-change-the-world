@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123456">
-<meta name="description" content="Let's Change The World - All Exams, Question Papers and Study Material">
+<meta name="description" content="Let's Change The World - All Exams, Papers and Study Material">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon.png">
 
@@ -26,7 +26,6 @@ header{
  text-align:center;
 }
 header h1{margin:5px;font-size:27px}
-header p{margin:8px 0}
 header img{border-radius:50%;object-fit:cover}
 nav{
  background:#194b83;
@@ -37,7 +36,6 @@ nav{
  gap:16px;
 }
 nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{text-decoration:underline}
 .hero{
  background:linear-gradient(120deg,#17457e,#287fd1);
  color:white;
@@ -107,19 +105,13 @@ footer{
 }
 .hidden{display:none!important}
 hr{border:0;border-top:1px solid #ddd;margin:20px 0}
-@media(max-width:500px){
- header h1{font-size:22px}
- nav{gap:12px}
- nav a{font-size:13px}
-}
 </style>
 </head>
 
 <body>
 
 <header>
-<img src="./icon.png" alt="Let's Change The World Logo"
-width="110" height="110">
+<img src="./icon.png" alt="Logo" width="110" height="110">
 <h1>📚 Let's Change The World</h1>
 <p>ALL EXAMS • ALL PAPERS • ALL STUDY MATERIAL</p>
 <p>Learn Today, Lead Tomorrow</p>
@@ -131,7 +123,8 @@ width="110" height="110">
 
 <div id="authForms">
 
-<h3>Email Registration</h3>
+<h3>Student Registration</h3>
+
 <input id="studentName" type="text"
 placeholder="Enter Your Full Name">
 
@@ -141,30 +134,8 @@ placeholder="Email Address">
 <input id="studentPassword" type="password"
 placeholder="Password (Minimum 6 Characters)">
 
-<button id="registerBtn" onclick="registerEmail()">
-Register
-</button>
-
-<button id="loginBtn" onclick="loginEmail()">
-Login
-</button>
-
-<hr>
-
-<h3>Mobile OTP Login</h3>
-
-<input id="studentPhone" type="tel"
-placeholder="+91XXXXXXXXXX">
-
-<div id="recaptcha-container"></div>
-
-<button onclick="sendOTP()">Send OTP</button>
-
-<input id="studentOTP" type="text"
-placeholder="Enter 6 Digit OTP"
-inputmode="numeric">
-
-<button onclick="verifyOTP()">Verify OTP</button>
+<button onclick="registerEmail()">Register</button>
+<button onclick="loginEmail()">Login</button>
 
 </div>
 
@@ -195,56 +166,35 @@ oninput="filterExams()">
 
 <div class="container">
 
-<!-- EXAMS -->
 <section id="exams">
 <h2>🎯 Explore All Exams</h2>
 
 <div class="grid" id="examGrid">
 
 <div class="card"><h3>MPSC</h3><p>राज्यसेवा, गट-ब, गट-क</p><span class="tag">Maharashtra</span></div>
-
 <div class="card"><h3>UPSC</h3><p>IAS, IPS, IFS</p><span class="tag">National</span></div>
-
 <div class="card"><h3>NEET UG</h3><p>Medical Entrance Examination</p><span class="tag">Medical</span></div>
-
 <div class="card"><h3>NEET PG</h3><p>Medical PG Entrance</p><span class="tag">Medical</span></div>
-
 <div class="card"><h3>JEE Main</h3><p>Engineering Entrance</p><span class="tag">Engineering</span></div>
-
 <div class="card"><h3>JEE Advanced</h3><p>IIT Entrance Examination</p><span class="tag">Engineering</span></div>
-
 <div class="card"><h3>MHT CET</h3><p>PCM / PCB Entrance</p><span class="tag">Maharashtra</span></div>
-
 <div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS</p><span class="tag">National</span></div>
-
 <div class="card"><h3>Banking</h3><p>SBI, IBPS, RBI</p><span class="tag">National</span></div>
-
 <div class="card"><h3>Railway</h3><p>RRB NTPC, Group D</p><span class="tag">National</span></div>
-
 <div class="card"><h3>Police Bharti</h3><p>Police Constable, PSI</p><span class="tag">Maharashtra</span></div>
-
 <div class="card"><h3>Talathi</h3><p>Talathi Recruitment</p><span class="tag">Maharashtra</span></div>
-
 <div class="card"><h3>10th Board</h3><p>SSC Board Examination</p><span class="tag">School</span></div>
-
 <div class="card"><h3>12th Board</h3><p>HSC Board Examination</p><span class="tag">School</span></div>
-
 <div class="card"><h3>CUET</h3><p>University Entrance</p><span class="tag">National</span></div>
-
 <div class="card"><h3>GATE</h3><p>Engineering PG Entrance</p><span class="tag">National</span></div>
-
 <div class="card"><h3>UGC NET</h3><p>Assistant Professor / JRF</p><span class="tag">National</span></div>
-
 <div class="card"><h3>CAT</h3><p>MBA Entrance Examination</p><span class="tag">Management</span></div>
-
 <div class="card"><h3>CLAT</h3><p>Law Entrance Examination</p><span class="tag">Law</span></div>
-
 <div class="card"><h3>Nursing</h3><p>Nursing Entrance & Recruitment</p><span class="tag">Medical</span></div>
 
 </div>
 </section>
 
-<!-- QUESTION PAPERS -->
 <section id="papers">
 <h2>📄 Previous Year Question Papers</h2>
 
@@ -279,7 +229,6 @@ oninput="filterExams()">
 </div>
 </section>
 
-<!-- STUDY MATERIAL -->
 <section id="notes">
 <h2>📚 Study Material & PDF</h2>
 
@@ -312,10 +261,8 @@ oninput="filterExams()">
 </div>
 </section>
 
-<!-- CURRENT AFFAIRS -->
 <section id="current">
 <h2>📰 Current Affairs</h2>
-
 <div class="card">
 <p>राष्ट्रीय, आंतरराष्ट्रीय, महाराष्ट्र, विज्ञान, क्रीडा आणि अर्थव्यवस्था.</p>
 <p>दैनिक आणि मासिक चालू घडामोडी येथे प्रकाशित होतील.</p>
@@ -330,7 +277,6 @@ oninput="filterExams()">
 <p>© 2026 Let's Change The World</p>
 </footer>
 
-<!-- SEARCH -->
 <script>
 function filterExams(){
  const q=document.getElementById("search").value.toLowerCase();
@@ -346,11 +292,10 @@ function findPaper(){
  const year=document.getElementById("paperYear").value;
 
  document.getElementById("paperMessage").innerText=
- " "+exam+" "+year+" ची प्रश्नपत्रिका उपलब्ध झाल्यावर येथे दिसेल.";
+ exam+" "+year+" ची प्रश्नपत्रिका उपलब्ध झाल्यावर येथे दिसेल.";
 }
 </script>
 
-<!-- SERVICE WORKER -->
 <script>
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
@@ -360,7 +305,6 @@ if("serviceWorker" in navigator){
 }
 </script>
 
-<!-- FIREBASE AUTHENTICATION -->
 <script type="module">
 
 import {initializeApp}
@@ -372,9 +316,7 @@ import {
  signInWithEmailAndPassword,
  signOut,
  onAuthStateChanged,
- updateProfile,
- RecaptchaVerifier,
- signInWithPhoneNumber
+ updateProfile
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 const firebaseConfig={
@@ -390,9 +332,6 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 
-let confirmationResult=null;
-let recaptchaVerifier=null;
-
 const message=document.getElementById("loginMessage");
 
 function showMessage(text){
@@ -400,10 +339,12 @@ function showMessage(text){
 }
 
 function setLoggedIn(user){
+
  const forms=document.getElementById("authForms");
  const status=document.getElementById("userStatus");
 
  if(user){
+
   forms.classList.add("hidden");
   status.classList.remove("hidden");
 
@@ -411,11 +352,13 @@ function setLoggedIn(user){
    "Welcome "+(user.displayName || "Student")+"!";
 
   document.getElementById("userEmail").innerText=
-   user.email || user.phoneNumber || "";
+   user.email || "";
 
  }else{
+
   forms.classList.remove("hidden");
   status.classList.add("hidden");
+
  }
 }
 
@@ -429,7 +372,7 @@ onAuthStateChanged(auth,user=>{
  }
 });
 
-// EMAIL REGISTRATION
+// REGISTRATION
 window.registerEmail=async function(){
 
  const name=document.getElementById("studentName").value.trim();
@@ -437,7 +380,7 @@ window.registerEmail=async function(){
  const password=document.getElementById("studentPassword").value;
 
  if(!name || !email || !password){
-  showMessage("Please fill all registration details.");
+  showMessage("Please fill all details.");
   return;
  }
 
@@ -447,6 +390,7 @@ window.registerEmail=async function(){
  }
 
  try{
+
   const result=await createUserWithEmailAndPassword(
    auth,email,password
   );
@@ -455,17 +399,18 @@ window.registerEmail=async function(){
    displayName:name
   });
 
-  document.getElementById("welcomeText").innerText=
-   "Welcome "+name+"!";
-
   showMessage("Registration Successful!");
 
+  setLoggedIn(auth.currentUser);
+
  }catch(error){
+
   showMessage(error.message);
+
  }
 };
 
-// EMAIL LOGIN
+// LOGIN
 window.loginEmail=async function(){
 
  const email=document.getElementById("studentEmail").value.trim();
@@ -477,93 +422,14 @@ window.loginEmail=async function(){
  }
 
  try{
+
   await signInWithEmailAndPassword(auth,email,password);
   showMessage("Login Successful!");
- }catch(error){
-  showMessage(error.message);
- }
-};
-
-// CREATE RECAPTCHA ONLY WHEN NEEDED
-async function getRecaptcha(){
-
- if(recaptchaVerifier){
-  return recaptchaVerifier;
- }
-
- recaptchaVerifier=new RecaptchaVerifier(
-  auth,
-  "recaptcha-container",
-  {
-   size:"normal",
-   callback:()=>{
-    showMessage("reCAPTCHA verified.");
-   },
-   "expired-callback":()=>{
-    showMessage("reCAPTCHA expired. Please try again.");
-   }
-  }
- );
-
- await recaptchaVerifier.render();
- return recaptchaVerifier;
-}
-
-// SEND OTP
-window.sendOTP=async function(){
-
- const phone=document.getElementById("studentPhone").value.trim();
-
- if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-  showMessage("Enter mobile number with country code, e.g. +919876543210");
-  return;
- }
-
- try{
-  showMessage("Please complete reCAPTCHA.");
-
-  const verifier=await getRecaptcha();
-
-  confirmationResult=await signInWithPhoneNumber(
-   auth,phone,verifier
-  );
-
-  showMessage("OTP Sent Successfully!");
 
  }catch(error){
+
   showMessage(error.message);
 
-  if(recaptchaVerifier){
-   try{await recaptchaVerifier.clear();}catch(e){}
-   recaptchaVerifier=null;
-  }
-
-  document.getElementById("recaptcha-container").innerHTML="";
- }
-};
-
-// VERIFY OTP
-window.verifyOTP=async function(){
-
- const otp=document.getElementById("studentOTP").value.trim();
-
- if(!confirmationResult){
-  showMessage("First click Send OTP.");
-  return;
- }
-
- if(!/^\d{6}$/.test(otp)){
-  showMessage("Enter valid 6 digit OTP.");
-  return;
- }
-
- try{
-  await confirmationResult.confirm(otp);
-  confirmationResult=null;
-  showMessage("Mobile Login Successful!");
-
- }catch(error){
-  showMessage("OTP verification failed: "+error.message);
  }
 };
 
@@ -571,15 +437,18 @@ window.verifyOTP=async function(){
 window.logoutStudent=async function(){
 
  try{
+
   await signOut(auth);
-  confirmationResult=null;
   showMessage("You have logged out successfully.");
+
  }catch(error){
+
   showMessage(error.message);
+
  }
 };
 
-console.log("Firebase Authentication Loaded");
+console.log("Firebase Email Authentication Loaded");
 
 </script>
 
