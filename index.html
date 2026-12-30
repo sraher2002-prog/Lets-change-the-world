@@ -335,7 +335,14 @@ onAuthStateChanged(auth,async user=>{
  if(user){
   showMessage("Login Successful!");
   const isAdmin=await checkAdmin(user);
-  setLoggedIn(user,isAdmin);
+
+showMessage(
+  isAdmin
+  ? "Login Successful! ADMIN VERIFIED"
+  : "Login Successful! ADMIN NOT VERIFIED"
+);
+
+setLoggedIn(user,isAdmin);
   if(isAdmin){
    await loadAllAdminLists();
   }
