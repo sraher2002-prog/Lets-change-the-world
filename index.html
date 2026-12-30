@@ -350,16 +350,44 @@ async function checkAdmin(user){
  }
 }
 
-onAuthStateChanged(auth,async user=>{
- if(user){
-  showMessage("Login Successful!");
-  const isAdmin=await checkAdmin(user);
-alert("Login UID: "+user.uid);
-showMessage(
-  isAdmin
-  ? "Login Successful! ADMIN VERIFIED"
-  : "Login Successful! ADMIN NOT VERIFIED"
-);
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    setLoggedIn(null, false);
+    showMessage("Please Login.");
+    return;
+  }
+
+  try {
+    const ref = doc(db, "admins", user.uid);
+    const snap = await getDoc(ref);
+
+    if (!snap.exists()) {
+      showMessage("DOCUMENT NOT FOUND | UID: " + user.uid);
+      setLoggedIn(user, false);
+      return;
+    }
+
+    const data = snap.data();
+
+    showMessage(
+      "DOCUMENT FOUND | ROLE: " + data.role +
+      " | EMAIL: " + data.email +
+      " | UID: " + user.uid
+    );
+
+    const isAdmin =
+      data.role === "admin" &&
+      data.email === user.email;
+
+    setLoggedIn(user, isAdmin);
+
+    if (isAdmin) await loadAllAdminLists();
+
+  } catch (error) {
+    showMessage("ERROR: " + error.code);
+    setLoggedIn(user, false);
+  }
+});
 
 setLoggedIn(user,isAdmin);
   if(isAdmin){
