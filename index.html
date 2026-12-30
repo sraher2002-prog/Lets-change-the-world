@@ -2,64 +2,179 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#123456">
 <meta charset="UTF-8">
-<meta name="viewport" <link rel="icon" type="image/png" href="./icon.png">
-content="width=device-width, initial-scale=1.0">
-<title> Let's Change The World  | All Exams</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123456">
+<meta name="description" content="Let's Change The World - All Exams, Question Papers and Study Material">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon.png">
+
+<title>Let's Change The World | All Exams</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6fb;color:#18243b;font-family:Arial,sans-serif}
-header{background:#102e59;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0}
-nav{background:#194b83;padding:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:15px}
+body{
+ margin:0;
+ background:#f4f6fb;
+ color:#18243b;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#102e59;
+ color:white;
+ padding:20px;
+ text-align:center;
+}
+header h1{margin:5px;font-size:27px}
+header p{margin:8px 0}
+header img{border-radius:50%;object-fit:cover}
+nav{
+ background:#194b83;
+ padding:13px;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:16px;
+}
 nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(120deg,#17457e,#287fd1);color:white;padding:30px 16px;text-align:center}
-.hero h2{font-size:25px}
-input,select{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;margin:8px 0;font-size:15px}
+nav a:hover{text-decoration:underline}
+.hero{
+ background:linear-gradient(120deg,#17457e,#287fd1);
+ color:white;
+ padding:30px 16px;
+ text-align:center;
+}
+.hero h2{color:white}
 .container{padding:18px;max-width:1100px;margin:auto}
 h2{color:#174b83}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.card{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0001;
+}
 .card h3{color:#174b83;margin:4px 0 10px}
 .card p{font-size:13px;line-height:1.5}
-button{background:#175ca4;color:white;padding:10px 15px;border:0;border-radius:7px;cursor:pointer}
-.tag{background:#e5efff;color:#175ca4;padding:5px 8px;border-radius:5px;font-size:11px}
+input,select{
+ padding:13px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ width:100%;
+ margin:8px 0;
+ font-size:15px;
+}
+button{
+ background:#175ca4;
+ color:white;
+ padding:11px 16px;
+ border:0;
+ border-radius:7px;
+ cursor:pointer;
+ margin:5px 3px;
+}
+button:hover{background:#103d70}
+.logout{background:#c0392b}
+.tag{
+ background:#e5efff;
+ color:#175ca4;
+ padding:5px 8px;
+ border-radius:5px;
+ font-size:11px;
+}
 section{margin-bottom:28px}
-footer{background:#102e59;color:white;text-align:center;padding:25px}
+#loginBox{
+ background:white;
+ padding:20px;
+ text-align:center;
+}
+#loginMessage{font-weight:bold;color:#174b83}
+#userStatus{
+ background:#e5efff;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+}
+footer{
+ background:#102e59;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #ddd;margin:20px 0}
+@media(max-width:500px){
+ header h1{font-size:22px}
+ nav{gap:12px}
+ nav a{font-size:13px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<img src="./icon.png" alt="Let's Change The World Logo" width="120" style="border-radius:50%; margin-bottom:10px;">
-<h1>📚Let's Change The World</h1>
+<img src="./icon.png" alt="Let's Change The World Logo"
+width="110" height="110">
+<h1>📚 Let's Change The World</h1>
 <p>ALL EXAMS • ALL PAPERS • ALL STUDY MATERIAL</p>
 <p>Learn Today, Lead Tomorrow</p>
 </header>
-<section style="background:white;padding:20px;text-align:center;">
-  <h2>Student Login / Registration</h2>
 
-  <h3>Email Login</h3>
-  <input id="studentName" type="text" placeholder="Your Name">
-  <input id="studentEmail" type="email" placeholder="Email Address">
-  <input id="studentPassword" type="password" placeholder="Password">
+<!-- STUDENT LOGIN -->
+<section id="loginBox">
+<h2>Student Login / Registration</h2>
 
-  <button onclick="registerEmail()">Register</button>
-  <button onclick="loginEmail()">Login</button>
+<div id="authForms">
 
-  <hr>
+<h3>Email Registration</h3>
+<input id="studentName" type="text"
+placeholder="Enter Your Full Name">
 
-  <h3>Mobile OTP Login</h3>
-  <input id="studentPhone" type="tel" placeholder="+91 Mobile Number">
-  <div id="recaptcha-container"></div>
-  <button onclick="sendOTP()">Send OTP</button>
+<input id="studentEmail" type="email"
+placeholder="Email Address">
 
-  <input id="studentOTP" type="text" placeholder="Enter OTP">
-  <button onclick="verifyOTP()">Verify OTP</button>
+<input id="studentPassword" type="password"
+placeholder="Password (Minimum 6 Characters)">
 
-  <p id="loginMessage"></p>
+<button id="registerBtn" onclick="registerEmail()">
+Register
+</button>
+
+<button id="loginBtn" onclick="loginEmail()">
+Login
+</button>
+
+<hr>
+
+<h3>Mobile OTP Login</h3>
+
+<input id="studentPhone" type="tel"
+placeholder="+91XXXXXXXXXX">
+
+<div id="recaptcha-container"></div>
+
+<button onclick="sendOTP()">Send OTP</button>
+
+<input id="studentOTP" type="text"
+placeholder="Enter 6 Digit OTP"
+inputmode="numeric">
+
+<button onclick="verifyOTP()">Verify OTP</button>
+
+</div>
+
+<div id="userStatus" class="hidden">
+<h3 id="welcomeText">Welcome Student!</h3>
+<p id="userEmail"></p>
+<button class="logout" onclick="logoutStudent()">Logout</button>
+</div>
+
+<p id="loginMessage"></p>
 </section>
 
 <nav>
@@ -73,175 +188,400 @@ footer{background:#102e59;color:white;text-align:center;padding:25px}
 <div class="hero" id="home">
 <h2>आपकी सफलता का एकमात्र ठिकाना!</h2>
 <p>भारत की सभी परीक्षाओं की जानकारी एक ही जगह</p>
-<input id="search" placeholder="Search Exam, Subject, Paper..." oninput="filter()">
+<input id="search"
+placeholder="Search Exam, Subject, Paper..."
+oninput="filterExams()">
 </div>
 
 <div class="container">
+
+<!-- EXAMS -->
 <section id="exams">
 <h2>🎯 Explore All Exams</h2>
+
 <div class="grid" id="examGrid">
+
 <div class="card"><h3>MPSC</h3><p>राज्यसेवा, गट-ब, गट-क</p><span class="tag">Maharashtra</span></div>
+
 <div class="card"><h3>UPSC</h3><p>IAS, IPS, IFS</p><span class="tag">National</span></div>
+
 <div class="card"><h3>NEET UG</h3><p>Medical Entrance Examination</p><span class="tag">Medical</span></div>
+
 <div class="card"><h3>NEET PG</h3><p>Medical PG Entrance</p><span class="tag">Medical</span></div>
+
 <div class="card"><h3>JEE Main</h3><p>Engineering Entrance</p><span class="tag">Engineering</span></div>
+
 <div class="card"><h3>JEE Advanced</h3><p>IIT Entrance Examination</p><span class="tag">Engineering</span></div>
+
 <div class="card"><h3>MHT CET</h3><p>PCM / PCB Entrance</p><span class="tag">Maharashtra</span></div>
+
 <div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS</p><span class="tag">National</span></div>
+
 <div class="card"><h3>Banking</h3><p>SBI, IBPS, RBI</p><span class="tag">National</span></div>
+
 <div class="card"><h3>Railway</h3><p>RRB NTPC, Group D</p><span class="tag">National</span></div>
+
 <div class="card"><h3>Police Bharti</h3><p>Police Constable, PSI</p><span class="tag">Maharashtra</span></div>
+
 <div class="card"><h3>Talathi</h3><p>Talathi Recruitment</p><span class="tag">Maharashtra</span></div>
+
 <div class="card"><h3>10th Board</h3><p>SSC Board Examination</p><span class="tag">School</span></div>
+
 <div class="card"><h3>12th Board</h3><p>HSC Board Examination</p><span class="tag">School</span></div>
+
 <div class="card"><h3>CUET</h3><p>University Entrance</p><span class="tag">National</span></div>
+
 <div class="card"><h3>GATE</h3><p>Engineering PG Entrance</p><span class="tag">National</span></div>
+
 <div class="card"><h3>UGC NET</h3><p>Assistant Professor / JRF</p><span class="tag">National</span></div>
+
 <div class="card"><h3>CAT</h3><p>MBA Entrance Examination</p><span class="tag">Management</span></div>
+
 <div class="card"><h3>CLAT</h3><p>Law Entrance Examination</p><span class="tag">Law</span></div>
+
 <div class="card"><h3>Nursing</h3><p>Nursing Entrance & Recruitment</p><span class="tag">Medical</span></div>
+
 </div>
 </section>
 
+<!-- QUESTION PAPERS -->
 <section id="papers">
 <h2>📄 Previous Year Question Papers</h2>
+
 <div class="card">
-<p>2010 ते 2026 पर्यंत उपलब्ध असलेले प्रश्नपत्रिका आणि उत्तरतालिका.</p>
+<p>2010 ते 2026 पर्यंत उपलब्ध प्रश्नपत्रिका आणि उत्तरतालिका.</p>
+
 <select id="paperExam">
-<option>MPSC</option><option>UPSC</option><option>NEET</option>
-<option>JEE Main</option><option>JEE Advanced</option>
-<option>MHT CET</option><option>SSC</option><option>12th Board</option>
+<option>MPSC</option>
+<option>UPSC</option>
+<option>NEET</option>
+<option>JEE Main</option>
+<option>JEE Advanced</option>
+<option>MHT CET</option>
+<option>SSC</option>
+<option>12th Board</option>
 </select>
+
 <select id="paperYear">
-<option>2026</option><option>2025</option><option>2024</option>
-<option>2023</option><option>2022</option><option>2021</option>
-<option>2020</option><option>2019</option><option>2018</option>
-<option>2017</option><option>2016</option><option>2015</option>
-<option>2014</option><option>2013</option><option>2012</option>
-<option>2011</option><option>2010</option>
+<option>2026</option><option>2025</option>
+<option>2024</option><option>2023</option>
+<option>2022</option><option>2021</option>
+<option>2020</option><option>2019</option>
+<option>2018</option><option>2017</option>
+<option>2016</option><option>2015</option>
+<option>2014</option><option>2013</option>
+<option>2012</option><option>2011</option>
+<option>2010</option>
 </select>
-<button onclick="alert('या परीक्षेची PDF उपलब्ध झाल्यावर येथे दिसेल.')">Find Question Paper</button>
+
+<button onclick="findPaper()">Find Question Paper</button>
+<p id="paperMessage"></p>
 </div>
 </section>
 
+<!-- STUDY MATERIAL -->
 <section id="notes">
 <h2>📚 Study Material & PDF</h2>
+
 <div class="grid">
-<div class="card"><h3>Free Notes</h3><p>विषयनिहाय अभ्यास साहित्य.</p><span class="tag">FREE</span></div>
-<div class="card"><h3>Premium PDF</h3><p>विशेष नोट्स आणि प्रश्नसंच.</p><span class="tag">PAID</span></div>
-<div class="card"><h3>Answer Keys</h3><p>प्रश्नांची उत्तरे आणि स्पष्टीकरण.</p><span class="tag">FREE / PAID</span></div>
-<div class="card"><h3>Mock Tests</h3><p>ऑनलाइन सराव परीक्षा.</p><span class="tag">FREE / PAID</span></div>
+
+<div class="card">
+<h3>Free Notes</h3>
+<p>विषयनिहाय अभ्यास साहित्य.</p>
+<span class="tag">FREE</span>
+</div>
+
+<div class="card">
+<h3>Premium PDF</h3>
+<p>विशेष नोट्स आणि प्रश्नसंच.</p>
+<span class="tag">PAID</span>
+</div>
+
+<div class="card">
+<h3>Answer Keys</h3>
+<p>प्रश्नांची उत्तरे आणि स्पष्टीकरण.</p>
+<span class="tag">FREE / PAID</span>
+</div>
+
+<div class="card">
+<h3>Mock Tests</h3>
+<p>ऑनलाइन सराव परीक्षा.</p>
+<span class="tag">FREE / PAID</span>
+</div>
+
 </div>
 </section>
 
+<!-- CURRENT AFFAIRS -->
 <section id="current">
 <h2>📰 Current Affairs</h2>
+
 <div class="card">
 <p>राष्ट्रीय, आंतरराष्ट्रीय, महाराष्ट्र, विज्ञान, क्रीडा आणि अर्थव्यवस्था.</p>
 <p>दैनिक आणि मासिक चालू घडामोडी येथे प्रकाशित होतील.</p>
 </div>
 </section>
+
 </div>
 
 <footer>
-<h2>📚 Let's Change The World </h2>
+<h2>📚 Let's Change The World</h2>
 <p>One Platform for Every Student</p>
-<p>© 2026 Study Point</p>
+<p>© 2026 Let's Change The World</p>
 </footer>
 
+<!-- SEARCH -->
 <script>
-function filter(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('#examGrid .card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
-});
+function filterExams(){
+ const q=document.getElementById("search").value.toLowerCase();
+
+ document.querySelectorAll("#examGrid .card").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)
+  ?"block":"none";
+ });
+}
+
+function findPaper(){
+ const exam=document.getElementById("paperExam").value;
+ const year=document.getElementById("paperYear").value;
+
+ document.getElementById("paperMessage").innerText=
+ " "+exam+" "+year+" ची प्रश्नपत्रिका उपलब्ध झाल्यावर येथे दिसेल.";
 }
 </script>
+
+<!-- SERVICE WORKER -->
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch((error) => console.log("Service Worker registration failed:", error));
-  });
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+  .catch(error=>console.log("Service Worker Error:",error));
+ });
 }
 </script>
+
+<!-- FIREBASE AUTHENTICATION -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  RecaptchaVerifier,
-  signInWithPhoneNumber
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ updateProfile,
+ RecaptchaVerifier,
+ signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyBiZJr2HHtl7vl1a2IGy4VospcHohGqcNA",
-  authDomain: "let-s-change-the-world-ec4ab.firebaseapp.com",
-  projectId: "let-s-change-the-world-ec4ab",
-  storageBucket: "let-s-change-the-world-ec4ab.firebasestorage.app",
-  messagingSenderId: "596608687653",
-  appId: "1:596608687653:web:07f7b4260b818b619ea9cc",
-  measurementId: "G-0D84Y75HSQ"
+
+const firebaseConfig={
+ apiKey:"AIzaSyBiZJr2HHtl7vl1a2IGy4VospcHohGqcNA",
+ authDomain:"let-s-change-the-world-ec4ab.firebaseapp.com",
+ projectId:"let-s-change-the-world-ec4ab",
+ storageBucket:"let-s-change-the-world-ec4ab.firebasestorage.app",
+ messagingSenderId:"596608687653",
+ appId:"1:596608687653:web:07f7b4260b818b619ea9cc",
+ measurementId:"G-0D84Y75HSQ"
 };
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+let confirmationResult=null;
+let recaptchaVerifier=null;
+
+const message=document.getElementById("loginMessage");
+
+function showMessage(text){
+ message.innerText=text;
+}
+
+function setLoggedIn(user){
+ const forms=document.getElementById("authForms");
+ const status=document.getElementById("userStatus");
+
+ if(user){
+  forms.classList.add("hidden");
+  status.classList.remove("hidden");
+
+  document.getElementById("welcomeText").innerText=
+   "Welcome "+(user.displayName || "Student")+"!";
+
+  document.getElementById("userEmail").innerText=
+   user.email || user.phoneNumber || "";
+
+ }else{
+  forms.classList.remove("hidden");
+  status.classList.add("hidden");
+ }
+}
+
+onAuthStateChanged(auth,user=>{
+ setLoggedIn(user);
+
+ if(user){
+  showMessage("Login Successful!");
+ }else{
+  showMessage("Please Login or Register.");
+ }
+});
+
+// EMAIL REGISTRATION
+window.registerEmail=async function(){
+
+ const name=document.getElementById("studentName").value.trim();
+ const email=document.getElementById("studentEmail").value.trim();
+ const password=document.getElementById("studentPassword").value;
+
+ if(!name || !email || !password){
+  showMessage("Please fill all registration details.");
+  return;
+ }
+
+ if(password.length<6){
+  showMessage("Password must be at least 6 characters.");
+  return;
+ }
+
+ try{
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await updateProfile(result.user,{
+   displayName:name
+  });
+
+  document.getElementById("welcomeText").innerText=
+   "Welcome "+name+"!";
+
+  showMessage("Registration Successful!");
+
+ }catch(error){
+  showMessage(error.message);
+ }
+};
+
+// EMAIL LOGIN
+window.loginEmail=async function(){
+
+ const email=document.getElementById("studentEmail").value.trim();
+ const password=document.getElementById("studentPassword").value;
+
+ if(!email || !password){
+  showMessage("Enter Email and Password.");
+  return;
+ }
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  showMessage("Login Successful!");
+ }catch(error){
+  showMessage(error.message);
+ }
+};
+
+// CREATE RECAPTCHA ONLY WHEN NEEDED
+async function getRecaptcha(){
+
+ if(recaptchaVerifier){
+  return recaptchaVerifier;
+ }
+
+ recaptchaVerifier=new RecaptchaVerifier(
+  auth,
+  "recaptcha-container",
+  {
+   size:"normal",
+   callback:()=>{
+    showMessage("reCAPTCHA verified.");
+   },
+   "expired-callback":()=>{
+    showMessage("reCAPTCHA expired. Please try again.");
+   }
+  }
+ );
+
+ await recaptchaVerifier.render();
+ return recaptchaVerifier;
+}
+
+// SEND OTP
+window.sendOTP=async function(){
+
+ const phone=document.getElementById("studentPhone").value.trim();
+
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){
+  showMessage("Enter mobile number with country code, e.g. +919876543210");
+  return;
+ }
+
+ try{
+  showMessage("Please complete reCAPTCHA.");
+
+  const verifier=await getRecaptcha();
+
+  confirmationResult=await signInWithPhoneNumber(
+   auth,phone,verifier
+  );
+
+  showMessage("OTP Sent Successfully!");
+
+ }catch(error){
+  showMessage(error.message);
+
+  if(recaptchaVerifier){
+   try{await recaptchaVerifier.clear();}catch(e){}
+   recaptchaVerifier=null;
+  }
+
+  document.getElementById("recaptcha-container").innerHTML="";
+ }
+};
+
+// VERIFY OTP
+window.verifyOTP=async function(){
+
+ const otp=document.getElementById("studentOTP").value.trim();
+
+ if(!confirmationResult){
+  showMessage("First click Send OTP.");
+  return;
+ }
+
+ if(!/^\d{6}$/.test(otp)){
+  showMessage("Enter valid 6 digit OTP.");
+  return;
+ }
+
+ try{
+  await confirmationResult.confirm(otp);
+  confirmationResult=null;
+  showMessage("Mobile Login Successful!");
+
+ }catch(error){
+  showMessage("OTP verification failed: "+error.message);
+ }
+};
+
+// LOGOUT
+window.logoutStudent=async function(){
+
+ try{
+  await signOut(auth);
+  confirmationResult=null;
+  showMessage("You have logged out successfully.");
+ }catch(error){
+  showMessage(error.message);
+ }
+};
+
 console.log("Firebase Authentication Loaded");
-window.firebaseAuth = auth;
-let confirmationResult;
 
-window.registerEmail = async function() {
-  const email = document.getElementById("studentEmail").value;
-  const password = document.getElementById("studentPassword").value;
-
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    document.getElementById("loginMessage").innerText = "Registration Successful!";
-  } catch (error) {
-    document.getElementById("loginMessage").innerText = error.message;
-  }
-};
-
-window.loginEmail = async function() {
-  const email = document.getElementById("studentEmail").value;
-  const password = document.getElementById("studentPassword").value;
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    document.getElementById("loginMessage").innerText = "Login Successful!";
-  } catch (error) {
-    document.getElementById("loginMessage").innerText = error.message;
-  }
-};
-
-window.sendOTP = async function() {
-  try {
-  const verifier = new RecaptchaVerifier("recaptcha-container", {
-  size: "normal"
-}, auth);
-
-
-    confirmationResult = await signInWithPhoneNumber(
-      auth,
-      document.getElementById("studentPhone").value,
-      verifier
-    );
-
-    document.getElementById("loginMessage").innerText = "OTP Sent!";
-  } catch (error) {
-    document.getElementById("loginMessage").innerText = error.message;
-  }
-};
-
-window.verifyOTP = async function() {
-  try {
-    await confirmationResult.confirm(
-      document.getElementById("studentOTP").value
-    );
-    document.getElementById("loginMessage").innerText = "Mobile Login Successful!";
-  } catch (error) {
-    document.getElementById("loginMessage").innerText = "Invalid OTP!";
-  }
-};
 </script>
+
 </body>
 </html>
