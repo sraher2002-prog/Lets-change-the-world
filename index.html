@@ -320,13 +320,32 @@ function setLoggedIn(user,isAdmin){
 
 async function checkAdmin(user){
  try{
-  const adminRef=doc(db,"admins",user.uid);
-  const adminSnap=await getDoc(adminRef);
- return adminSnap.exists()
- && adminSnap.data().role === "admin"
- && adminSnap.data().email === user.email;
+  const adminRef = doc(db,"admins",user.uid);
+  const adminSnap = await getDoc(adminRef);
+
+  if(!adminSnap.exists()){
+   showMessage("ERROR: Admin document not found!");
+   return false;
+  }
+
+  const data = adminSnap.data();
+
+  if(data.role !== "admin"){
+   showMessage("ERROR: Role is " + data.role);
+   return false;
+  }
+
+  if(data.email !== user.email){
+   showMessage("ERROR: Email mismatch!");
+   return false;
+  }
+
+  showMessage("ADMIN VERIFIED SUCCESSFULLY!");
+  return true;
+
  }catch(error){
-  console.error("Admin check error:",error);
+  showMessage("FIREBASE ERROR: " + error.code);
+  console.error(error);
   return false;
  }
 }
